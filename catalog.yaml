@@ -30,6 +30,17 @@ examples:
       antares_core: "0.1.0"
     commands:
       demo: examples/caveman/demo.py
+  - id: opentelemetry
+    title: OpenTelemetry evidence store
+    path: examples/opentelemetry
+    version: "0.1.0-preview"
+    status: experimental
+    pins:
+      collector: "0.167.0"
+      python_sdk: "1.46.2"
+      antares_core: "0.1.0"
+    commands:
+      demo: examples/opentelemetry/demo.py
 planned_tracks:
   - id: kanban-rewind
     status: planned

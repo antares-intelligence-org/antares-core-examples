@@ -1,0 +1,164 @@
+{
+  "otelcol": "0.167.0",
+  "sdk": "1.46.2",
+  "antares_core": "0.1.0",
+  "actual_exported_spans": {
+    "r1": {
+      "traceId": "fc0e1a0aa96eff69f2a8a943ff438836",
+      "spanId": "a0990d92f5c5289f",
+      "status": 1,
+      "name": "execute_tool synthetic_policy_update",
+      "run": "r1",
+      "tool": "synthetic_policy_update"
+    },
+    "r2": {
+      "traceId": "50535f55a47721ecc6e6d916211b551e",
+      "spanId": "ebe1ac8940b9bac3",
+      "status": 1,
+      "name": "execute_tool synthetic_policy_update",
+      "run": "r2",
+      "tool": "synthetic_policy_update"
+    },
+    "r4": {
+      "traceId": "de90054e663994c713cb455ccfadfdd7",
+      "spanId": "18cb1935393e276c",
+      "status": 1,
+      "name": "execute_tool synthetic_policy_update",
+      "run": "r4",
+      "tool": "synthetic_policy_update"
+    }
+  },
+  "source_run_outcomes": {
+    "r1": {
+      "effect": "proposed",
+      "sampled": true,
+      "trace": "fc0e1a0aa96eff69f2a8a943ff438836",
+      "span": "a0990d92f5c5289f"
+    },
+    "r2": {
+      "effect": "executed",
+      "sampled": true,
+      "trace": "50535f55a47721ecc6e6d916211b551e",
+      "span": "ebe1ac8940b9bac3"
+    },
+    "r3": {
+      "effect": "executed",
+      "sampled": false,
+      "trace": "1b5b2bc7e92ec654b136ba7d082eca66",
+      "span": "e04b5eb13d783caf"
+    },
+    "r4": {
+      "effect": "proposed",
+      "sampled": true,
+      "trace": "de90054e663994c713cb455ccfadfdd7",
+      "span": "18cb1935393e276c"
+    }
+  },
+  "receipt_count_after_first_restart": 7,
+  "receipt_count_final": 8,
+  "receipts": {
+    "r1:start": {
+      "effect": "intent",
+      "before": "4c93d14e14bbeafd1b49c139b73f07538e42210562ca89f705669ac25c1ae6dc",
+      "after": "4c93d14e14bbeafd1b49c139b73f07538e42210562ca89f705669ac25c1ae6dc",
+      "trace": "fc0e1a0aa96eff69f2a8a943ff438836",
+      "span": "a0990d92f5c5289f",
+      "sourceTime": "1798681285725623581",
+      "brokerCreatedAt": "2026-12-31T01:41:25.758002Z",
+      "receiptDigest": "9bc2250809c84aab3bb24758592c1d9ecb2bf9aedb9a35bbe7c96f8f2be6d738",
+      "collectorReceivedAt": "2026-12-31T01:41:25.750Z"
+    },
+    "r1:terminal": {
+      "effect": "proposed",
+      "before": "4c93d14e14bbeafd1b49c139b73f07538e42210562ca89f705669ac25c1ae6dc",
+      "after": "4c93d14e14bbeafd1b49c139b73f07538e42210562ca89f705669ac25c1ae6dc",
+      "trace": "fc0e1a0aa96eff69f2a8a943ff438836",
+      "span": "a0990d92f5c5289f",
+      "sourceTime": "1798681285767276803",
+      "brokerCreatedAt": "2026-12-31T01:41:25.779397Z",
+      "receiptDigest": "e91df3d85d2078b631f98ece92005caf62a517a490c29227e78d452141bad172",
+      "collectorReceivedAt": "2026-12-31T01:41:25.778Z"
+    },
+    "r2:start": {
+      "effect": "intent",
+      "before": "4c93d14e14bbeafd1b49c139b73f07538e42210562ca89f705669ac25c1ae6dc",
+      "after": "4c93d14e14bbeafd1b49c139b73f07538e42210562ca89f705669ac25c1ae6dc",
+      "trace": "50535f55a47721ecc6e6d916211b551e",
+      "span": "ebe1ac8940b9bac3",
+      "sourceTime": "1798681285797975084",
+      "brokerCreatedAt": "2026-12-31T01:41:25.822829Z",
+      "receiptDigest": "bbeed0329bfb83d3f722877ffc9f35a8ae8f4b8bbbe3152d1d893d55da16f86e",
+      "collectorReceivedAt": "2026-12-31T01:41:25.817Z"
+    },
+    "r2:terminal": {
+      "effect": "executed",
+      "before": "4c93d14e14bbeafd1b49c139b73f07538e42210562ca89f705669ac25c1ae6dc",
+      "after": "2d13d30c0e361a48d7ed461d65f17dd984f065e5d11ebd4a73a8f71814e67d53",
+      "trace": "50535f55a47721ecc6e6d916211b551e",
+      "span": "ebe1ac8940b9bac3",
+      "sourceTime": "1798681285837522670",
+      "brokerCreatedAt": "2026-12-31T01:41:25.860074Z",
+      "receiptDigest": "1b8de017f9289044718ccedd0e5dea86a26baf8b627af8d3c0bd225769fde843",
+      "collectorReceivedAt": "2026-12-31T01:41:25.854Z"
+    },
+    "r3:start": {
+      "effect": "intent",
+      "before": "2d13d30c0e361a48d7ed461d65f17dd984f065e5d11ebd4a73a8f71814e67d53",
+      "after": "2d13d30c0e361a48d7ed461d65f17dd984f065e5d11ebd4a73a8f71814e67d53",
+      "trace": "1b5b2bc7e92ec654b136ba7d082eca66",
+      "span": "e04b5eb13d783caf",
+      "sourceTime": "1798681285897270359",
+      "brokerCreatedAt": "2026-12-31T01:41:25.926496Z",
+      "receiptDigest": "02d37fe50bcf643e883e709cb167966445d400d5bc060405efe4e6362e23df8f",
+      "collectorReceivedAt": "2026-12-31T01:41:25.918Z"
+    },
+    "r3:terminal": {
+      "effect": "executed",
+      "before": "2d13d30c0e361a48d7ed461d65f17dd984f065e5d11ebd4a73a8f71814e67d53",
+      "after": "cff82d12978d9bea28b0854730a80f7ea3c15db4dbfff31e877dcde492888100",
+      "trace": "1b5b2bc7e92ec654b136ba7d082eca66",
+      "span": "e04b5eb13d783caf",
+      "sourceTime": "1798681285937284559",
+      "brokerCreatedAt": "2026-12-31T01:41:25.955453Z",
+      "receiptDigest": "21534f3acb1e57a1aef3336fc9cae952c6d4125781bcb47f71545055b3fce048",
+      "collectorReceivedAt": "2026-12-31T01:41:25.951Z"
+    },
+    "r4:start": {
+      "effect": "intent",
+      "before": "cff82d12978d9bea28b0854730a80f7ea3c15db4dbfff31e877dcde492888100",
+      "after": "cff82d12978d9bea28b0854730a80f7ea3c15db4dbfff31e877dcde492888100",
+      "trace": "de90054e663994c713cb455ccfadfdd7",
+      "span": "18cb1935393e276c",
+      "sourceTime": "1798681285963086167",
+      "brokerCreatedAt": "2026-12-31T01:41:25.982304Z",
+      "receiptDigest": "1572ebf64dd13ad97af9c864dcf494b7afc76be4da3e2144fde18248ffa6196d",
+      "collectorReceivedAt": "2026-12-31T01:41:25.976Z"
+    },
+    "r5:terminal": {
+      "effect": "read_only",
+      "before": "cff82d12978d9bea28b0854730a80f7ea3c15db4dbfff31e877dcde492888100",
+      "after": "cff82d12978d9bea28b0854730a80f7ea3c15db4dbfff31e877dcde492888100",
+      "trace": "46450c88554c122b8007a1830fabbde0",
+      "span": "73410a76e338e799",
+      "sourceTime": "1798681286385149274",
+      "brokerCreatedAt": "2026-12-31T01:41:26.716046Z",
+      "receiptDigest": "14c528d9ab47bc9b5f1ef73f5fd2fa4b4f4fcd8481c8003c331b882909e0fc98",
+      "collectorReceivedAt": "2026-12-31T01:41:26.714Z"
+    }
+  },
+  "counts": {
+    "created": 8,
+    "replay": 2,
+    "conflict": 1
+  },
+  "r4_evidence_status": "unknown_missing_terminal",
+  "r3_trace_absent_but_terminal_receipt_retained": true,
+  "replay_unchanged": true,
+  "conflict_http_status": 400,
+  "restart_identical": true,
+  "unavailable_broker_http_status": 503,
+  "explicit_resubmit_after_restart_verified": true,
+  "raw_payloads_stored": false,
+  "model_calls": 0,
+  "scope": "synthetic application-declared observer; no cryptographic attestation, source completeness, cross-system atomicity, or compliance claims"
+}

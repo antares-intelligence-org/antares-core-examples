@@ -1,5 +1,12 @@
 # OpenRig to Antares Core evidence example
 
+## Walkthrough
+
+[![OpenRig evidence walkthrough](https://antares-intelligence.org/examples/media/openrig-poster.jpg)](https://antares-intelligence.org/examples/media/openrig.mp4)
+
+[Watch the 48-second recorded proof](https://antares-intelligence.org/examples/media/openrig.mp4) · [Video catalog](https://antares-intelligence.org/examples/).
+
+
 The integration adapters are released as part of this example under Apache License 2.0.
 
 ## Purpose

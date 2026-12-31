@@ -59,3 +59,7 @@ Not vendored: the pilot relay adapter, the provenance archive, the review pack a
 ## Excluded
 
 Kanban rewind and OHDSI Synthea are listed in the catalog only as planned tracks, each gated on its own clean source review. No Synthea commit and no OHDSI material is included.
+
+## OpenTelemetry reference
+
+The example downloads the [OpenTelemetry Collector v0.167.0](https://github.com/open-telemetry/opentelemetry-collector-releases/releases/tag/v0.167.0) Linux x86-64 release archive (SHA-256 `e8a6ff7207221f7db70772c3eb9fdacee8d90153c8809fb34cfc2bf3037b02b2`), uses the [OpenTelemetry Python SDK 1.46.2](https://github.com/open-telemetry/opentelemetry-python/releases/tag/v1.46.2) with 16 pinned wheel digests, and the released Antares Core v0.1.0 above. No upstream runtime bytes are vendored. The example file manifest is `examples/opentelemetry/SHA256SUMS`. The fixture uses a custom application evidence namespace, not standardized provenance attributes or a signing implementation.

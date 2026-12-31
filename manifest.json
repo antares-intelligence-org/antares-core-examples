@@ -38,6 +38,18 @@
         "Antares Core v0.1.0 (SQLite context broker)"
       ],
       "evidence": "examples/caveman/evidence/result.json"
+    },
+    {
+      "id": "opentelemetry",
+      "path": "examples/opentelemetry",
+      "status": "experimental",
+      "version": "0.1.0-preview",
+      "verifiedCompatibility": [
+        "OpenTelemetry Collector 0.167.0",
+        "OpenTelemetry Python SDK 1.46.2",
+        "Antares Core v0.1.0 (SQLite context broker)"
+      ],
+      "evidence": "examples/opentelemetry/evidence/result.json"
     }
   ]
 }

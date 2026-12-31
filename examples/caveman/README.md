@@ -1,5 +1,12 @@
 # Caveman context compression with Antares Core evidence
 
+## Walkthrough
+
+[![Caveman evidence walkthrough](https://antares-intelligence.org/examples/media/caveman-poster.jpg)](https://antares-intelligence.org/examples/media/caveman.mp4)
+
+[Watch the 56-second recorded proof](https://antares-intelligence.org/examples/media/caveman.mp4) · [Video catalog](https://antares-intelligence.org/examples/).
+
+
 A synthetic, standalone, wire-level reference. Caveman remains responsible for
 compression, exact recovery and its session lifecycle. Antares Core records
 a **separate** minimal receipt trail through the NGSI-LD API.

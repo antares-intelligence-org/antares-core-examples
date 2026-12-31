@@ -1,0 +1,23 @@
+{
+  "otelcol": "0.167.0",
+  "sdk": "1.46.2",
+  "antares_core": "0.1.0",
+  "receipt_count_after_first_restart": 7,
+  "receipt_count_final": 8,
+  "counts": {
+    "created": 8,
+    "replay": 2,
+    "conflict": 1
+  },
+  "r4_evidence_status": "unknown_missing_terminal",
+  "r3_trace_absent_but_terminal_receipt_retained": true,
+  "replay_unchanged": true,
+  "conflict_http_status": 400,
+  "restart_identical": true,
+  "unavailable_broker_http_status": 503,
+  "explicit_resubmit_after_restart_verified": true,
+  "raw_payloads_stored": false,
+  "model_calls": 0,
+  "scope": "synthetic application-declared observer; no cryptographic attestation, source completeness, cross-system atomicity, or compliance claims"
+}
+owned listeners released; process exit codes: [0, 0, 0, 0]
