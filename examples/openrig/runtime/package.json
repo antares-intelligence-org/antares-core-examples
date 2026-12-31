@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "@openrig/cli": "0.8.4"
+  },
+  "overrides": {
+    "tar": "8.2.3",
+    "ws": "8.23.4"
+  }
+}

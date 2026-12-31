@@ -1,0 +1,7 @@
+schema: openrig.bundle-configurations/v1
+recommended: recommended
+seats:
+  demo.producer: { runtimes: { terminal: none } }
+  demo.consumer: { runtimes: { terminal: none } }
+presets:
+  recommended: { demo.producer: terminal, demo.consumer: terminal }

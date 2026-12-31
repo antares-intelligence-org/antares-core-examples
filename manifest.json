@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "examples": [
+    {
+      "id": "openrig",
+      "path": "examples/openrig",
+      "status": "experimental",
+      "version": "0.1.0-preview",
+      "verifiedCompatibility": [
+        "OpenRig 0.8.4",
+        "Antares Core v0.1.0"
+      ],
+      "evidence": "examples/openrig/evidence/README.md"
+    },
+    {
+      "id": "kanban-rewind",
+      "path": null,
+      "status": "planned",
+      "version": null,
+      "verifiedCompatibility": [],
+      "evidence": null
+    },
+    {
+      "id": "ohdsi-synthea",
+      "path": null,
+      "status": "planned",
+      "version": null,
+      "verifiedCompatibility": [],
+      "evidence": null
+    },
+    {
+      "id": "caveman",
+      "path": "examples/caveman",
+      "status": "experimental",
+      "version": "0.1.0-preview",
+      "verifiedCompatibility": [
+        "Caveman bin-v5.1.0 (synthetic middleware)",
+        "Antares Core v0.1.0 (SQLite context broker)"
+      ],
+      "evidence": "examples/caveman/evidence/result.json"
+    }
+  ]
+}

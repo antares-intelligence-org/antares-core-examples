@@ -1,0 +1,4 @@
+acceptance (a): PASS: telemetry_export.py reads 'rig telemetry events' and 'rig telemetry transitions'; the demo exported both streams
+acceptance (b): PASS: mirror.py records queue transitions as JournalEvent receipts (3), apart from telemetry receipts (OpenRigTelemetryV2=24); replay left the Core snapshot unchanged
+acceptance (c): PASS: the closing receipt keeps the declared closure reason (closureReason no-follow-on) apart from the observed transition state (done); no field records whether the work succeeded, so that stays unstated
+acceptance (d): GAP: not demonstrated: the demo reports fullHistory unknown (True) with coverageGaps 0, but no run removes evidence, so reporting unknown when evidence is missing is not shown

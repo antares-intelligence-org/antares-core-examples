@@ -1,0 +1,131 @@
+
+=== 0. clean state  [2026-12-30T23:09:38+0000]
+rig synthetic-two-seat was not running
+stopped OpenRig daemon
+stop: all demo ports are free
+stop: removed <run>
+$ <example>/scripts/setup.sh
+setup: installing @openrig/cli 0.8.4 from the committed lockfile
+setup: rig --version: 0.8.4 (4df4f284)
+setup: creating Python venv with hash-pinned requirements
+<run>/core/antares-core-v0.1.0-x86_64-unknown-linux-gnu.tar.gz: OK
+setup: antares-core binary sha256 7e8c5c717f010b53059a463e72dd9fe3e26e320d295d18bcf7a7b964fbaececf
+setup: TOP shapes sha256 7b9b894b1b94e7535f2778b9b7cb2eed3f5aebcc0f07507f81b1a670b7d120a0
+setup: done
+[exit 0]
+$ <example>/scripts/start.sh
+start: OpenRig daemon on 127.0.0.1:39191
+RIG                    SESSION                                LIFECYCLE   ACTIVITY          WORK   ATTN REASON
+synthetic-two-seat     demo-consumer@synthetic-two-seat       run         working           no     no   -
+synthetic-two-seat     demo-producer@synthetic-two-seat       run         working           no     no   -
+Model (2 terminal seats): last observed UNKNOWN (unsupported-runtime: no model reader for terminal); configured not-declared ×2
+start: Antares Core v0.1.0 on 127.0.0.1:31036 (sqlite)
+start: create-only admission boundary on 127.0.0.1:31037
+start: read-only Studio evidence provider on 127.0.0.1:31038
+start: done
+[exit 0]
+
+=== 1. two harmless stub seats  [2026-12-30T23:11:20+0000]
+$ rig_cli ps --nodes --rig synthetic-two-seat
+RIG                    SESSION                                LIFECYCLE   ACTIVITY          WORK   ATTN REASON
+synthetic-two-seat     demo-consumer@synthetic-two-seat       run         idle              no     no   -
+synthetic-two-seat     demo-producer@synthetic-two-seat       run         idle              no     no   -
+Model (2 terminal seats): last observed UNKNOWN (unsupported-runtime: no model reader for terminal); configured not-declared ×2
+[exit 0]
+
+=== 2. queue transition: producer creates, consumer claims, consumer closes  [2026-12-30T23:11:21+0000]
+$ rig queue create --source demo-producer@synthetic-two-seat --destination demo-consumer@synthetic-two-seat ...
+Queue create request ID: qitem-20261230231123-866c521b9fd9088d (not proof of persistence). Check the result before retrying with this ID.
+Reachability: Nothing can hear this now: no wake can reach demo-consumer@synthetic-two-seat (no running agent pane or wake trigger), and it isn't listening (no read of its own queue is recorded here). The work waits until it next reads its queue.
+qitem: qitem-20261230231123-866c521b9fd9088d
+$ rig_cli queue claim qitem-20261230231123-866c521b9fd9088d --json
+{"pickup":{"state":"working"},"waiting":{"obligation":"qitem-20261230231123-866c521b9fd9088d","owner":"demo-consumer@synthetic-two-seat","state":"in-progress","actionableSince":null,"blocker":null,"lastMeaningfulChange":{"id":2,"at":"2026-12-30T23:11:24.419Z"},"liveness":{"subject":"demo-consumer@synthetic-two-seat","activity":"idle-at-prompt","needsInput":{"count":0,"reason":null},"confidence":"oracle"},"nextBackstop":{"owner":"demo-consumer@synthetic-two-seat","mechanism":"queue-stuck-sweep:pickup (activity checked at detection)","dueAt":"2026-12-30T23:14:24.419Z","intervalSeconds":300},"deadlineAt":null},"qitemId":"qitem-20261230231123-866c521b9fd9088d","tsCreated":"2026-12-30T23:11:23.332Z","tsUpdated":"2026-12-30T23:11:24.401Z","sourceSession":"demo-producer@synthetic-two-seat","destinationSession":"demo-consumer@synthetic-two-seat","state":"in-progress","priority":"routine","tier":null,"tags":null,"blockedOn":null,"handedOffTo":null,"handedOffFrom":null,"expiresAt":null,"chainOfRecord":null,"body":"synthetic demo item: record one harmless queue transition","summary":"synthetic demo item","evidenceRef":null,"humanIntent":null,"humanDetail":null,"replyTo":null,"humanQuestions":null,"humanAnswers":null,"delegatedDecision":null,"closureReason":null,"closureTarget":null,"closureRequiredAt":null,"claimedAt":"2026-12-30T23:11:24.401Z","lastNudgeAttempt":null,"lastNudgeResult":null,"lastNudgeWireResult":null,"lastHeartbeat":null,"resolution":null,"targetRepo":null,"deliveryOutcome":null}
+[exit 0]
+$ rig_cli queue update qitem-20261230231123-866c521b9fd9088d --state done --closure-reason no-follow-on --note synthetic demo closure --json
+{"pickup":{"state":"terminal","evidence":"closed (done)"},"waiting":{"obligation":"qitem-20261230231123-866c521b9fd9088d","owner":"demo-consumer@synthetic-two-seat","state":"done","actionableSince":null,"blocker":null,"lastMeaningfulChange":{"id":3,"at":"2026-12-30T23:11:25.500Z"},"liveness":{"subject":"demo-consumer@synthetic-two-seat","activity":"idle-at-prompt","needsInput":{"count":0,"reason":null},"confidence":"oracle"},"nextBackstop":{"owner":"demo-consumer@synthetic-two-seat","mechanism":"none (terminal obligation)","dueAt":null,"intervalSeconds":null},"deadlineAt":null},"qitemId":"qitem-20261230231123-866c521b9fd9088d","tsCreated":"2026-12-30T23:11:23.332Z","tsUpdated":"2026-12-30T23:11:25.494Z","sourceSession":"demo-producer@synthetic-two-seat","destinationSession":"demo-consumer@synthetic-two-seat","state":"done","priority":"routine","tier":null,"tags":null,"blockedOn":null,"handedOffTo":null,"handedOffFrom":null,"expiresAt":null,"chainOfRecord":null,"body":"synthetic demo item: record one harmless queue transition","summary":"synthetic demo item","evidenceRef":null,"humanIntent":null,"humanDetail":null,"replyTo":null,"humanQuestions":null,"humanAnswers":null,"delegatedDecision":null,"closureReason":"no-follow-on","closureTarget":null,"closureRequiredAt":null,"claimedAt":"2026-12-30T23:11:24.401Z","lastNudgeAttempt":null,"lastNudgeResult":null,"lastNudgeWireResult":null,"lastHeartbeat":null,"resolution":null,"targetRepo":null,"deliveryOutcome":null,"decisionRevision":"dr1-61fdfae9df5939a6d66e17ad","answers":[],"answersFrom":"this-daemon","closingTransition":{"transitionId":3,"ts":"2026-12-30T23:11:25.500Z","state":"done","closureReason":"no-follow-on","closureTarget":null,"actorSession":"demo-consumer@synthetic-two-seat","transitionNote":"synthetic demo closure"},"destinationClass":"pane-bound","ownerNotificationLevel":null}
+[exit 0]
+$ rig_cli queue transitions qitem-20261230231123-866c521b9fd9088d --json
+[{"transitionId":1,"qitemId":"qitem-20261230231123-866c521b9fd9088d","ts":"2026-12-30T23:11:23.357Z","state":"pending","transitionNote":"created","actorSession":"demo-producer@synthetic-two-seat","closureReason":null,"closureTarget":null,"identityProvenance":"claimed:v1","identityPrincipal":null,"ownerNotificationKind":null,"ownerNotificationLevel":"RECORD"},{"transitionId":2,"qitemId":"qitem-20261230231123-866c521b9fd9088d","ts":"2026-12-30T23:11:24.419Z","state":"in-progress","transitionNote":"claimed","actorSession":"demo-consumer@synthetic-two-seat","closureReason":null,"closureTarget":null,"identityProvenance":"transport:v1","identityPrincipal":null,"ownerNotificationKind":null,"ownerNotificationLevel":"RECORD"},{"transitionId":3,"qitemId":"qitem-20261230231123-866c521b9fd9088d","ts":"2026-12-30T23:11:25.500Z","state":"done","transitionNote":"synthetic demo closure","actorSession":"demo-consumer@synthetic-two-seat","closureReason":"no-follow-on","closureTarget":null,"identityProvenance":"transport:v1","identityPrincipal":null,"ownerNotificationKind":null,"ownerNotificationLevel":"RECORD"}]
+[exit 0]
+
+=== 3. queue transitions into Antares Core (create-only admission boundary)  [2026-12-30T23:11:27+0000]
+$ <run>/venv/bin/python mirror.py --qitem qitem-20261230231123-866c521b9fd9088d
+{"created":3,"unchanged":0,"verified":3}
+[exit 0]
+$ <run>/venv/bin/python top_project.py
+{"coreRows": 3, "triples": 141, "activity": 3, "statusChange": 3, "observation": 0, "evidence": 3, "shaclConforms": true, "negativeControl": "missing validFrom rejected"}
+TOP Core SHACL conforms
+negativeControl: missing validFrom rejected
+[exit 0]
+$ <run>/venv/bin/python top_store.py journal-projection.ttl
+{"created": 16, "unchanged": 0, "verified": 16, "triples": 142, "readbackShaclConforms": true}
+[exit 0]
+$ <run>/venv/bin/python telemetry_export.py
+{"stream": "events", "created": 21, "unchanged": 0, "coverageReceipts": 1, "gapReceipts": 0, "historyCompleteness": "unknown", "payloads": "not_read", "recovery": false}
+{"stream": "transitions", "created": 3, "unchanged": 0, "coverageReceipts": 1, "gapReceipts": 0, "historyCompleteness": "unknown", "payloads": "not_read", "recovery": false}
+[exit 0]
+$ <run>/venv/bin/python top_telemetry_project.py
+{"retainedMetadataRows": 24, "triples": 845, "shaclConforms": true, "payloads": "not_read", "fullHistory": "unknown"}
+[exit 0]
+$ <run>/venv/bin/python top_store.py telemetry-projection.ttl
+{"created": 73, "unchanged": 0, "verified": 73, "triples": 845, "readbackShaclConforms": true}
+[exit 0]
+
+=== 3b. drain: export until OpenRig has no new retained metadata, then project and store  [2026-12-30T23:11:43+0000]
+$ telemetry_export.py (drain pass 1)
+{"stream": "events", "created": 0, "unchanged": 0, "coverageReceipts": 0, "gapReceipts": 0, "historyCompleteness": "unknown", "payloads": "not_read", "recovery": false}
+{"stream": "transitions", "created": 0, "unchanged": 0, "coverageReceipts": 0, "gapReceipts": 0, "historyCompleteness": "unknown", "payloads": "not_read", "recovery": false}
+[exit 0]
+drain: settled
+Core entity counts after drain: JournalEvent=3 OpenRigTelemetryV2=24 OpenRigCoverage=2
+
+=== 4. Studio read-only evidence interface  [2026-12-30T23:11:49+0000]
+$ <run>/venv/bin/python studio_evidence.py --summary
+{"byKind": {"bootstrap.completed": 1, "bootstrap.started": 1, "done": 1, "in-progress": 1, "node.launched": 2, "node.startup_pending": 2, "node.startup_proof_skipped": 2, "node.startup_ready": 2, "pending": 1, "queue.claimed": 1, "queue.created": 1, "queue.updated": 1, "rig.imported": 1, "seat.activity_changed": 4, "topology.roster_recorded": 1, "watchdog.evaluation_skipped": 2}, "coverageGaps": 0, "coverageReceiptCount": 2, "eventCount": 24, "fullHistory": "unknown", "gapCodes": [], "observedThrough": null, "payloads": "not_read", "recordedThrough": null, "schema": "openrig-antares-studio-evidence/v1", "source": "retained metadata only", "verifiedReceipts": 24}
+[exit 0]
+$ curl -s http://127.0.0.1:31038/api/antares-evidence
+{"coverageGaps": 0, "coverageReceiptCount": 2, "eventCount": 24, "fullHistory": "unknown", "ok": true, "payloads": "not_read", "schema": "openrig-antares-studio-evidence/v1", "verifiedReceipts": 24}
+[HTTP 200]
+
+=== 5. read-only checks: writes refused at the boundaries  [2026-12-30T23:11:51+0000]
+Studio POST /api/antares-evidence: HTTP 405
+Studio PUT /api/antares-evidence: HTTP 405
+Studio PATCH /api/antares-evidence: HTTP 405
+Studio DELETE /api/antares-evidence: HTTP 405
+Admission PUT /ngsi-ld/v1/entities/<id>: HTTP 405
+Admission PATCH /ngsi-ld/v1/entities/<id>: HTTP 405
+Admission DELETE /ngsi-ld/v1/entities/<id>: HTTP 405
+
+=== 6. replay with zero writes  [2026-12-30T23:11:51+0000]
+snapshot before replay (sha256 of canonical Core entities): 722f0ad1474eab1fdb03307053315e577a6d7e2751950f1d9c4b72cf9528e4bb
+counts before: JournalEvent=3 OpenRigTelemetryV2=24 OpenRigCoverage=2
+$ <run>/venv/bin/python mirror.py --qitem qitem-20261230231123-866c521b9fd9088d --verify-only
+{"created":0,"unchanged":0,"verified":3}
+[exit 0]
+$ <run>/venv/bin/python mirror.py --qitem qitem-20261230231123-866c521b9fd9088d
+{"created":0,"unchanged":3,"verified":3}
+[exit 0]
+$ <run>/venv/bin/python telemetry_export.py
+{"stream": "events", "created": 0, "unchanged": 0, "coverageReceipts": 0, "gapReceipts": 0, "historyCompleteness": "unknown", "payloads": "not_read", "recovery": false}
+{"stream": "transitions", "created": 0, "unchanged": 0, "coverageReceipts": 0, "gapReceipts": 0, "historyCompleteness": "unknown", "payloads": "not_read", "recovery": false}
+[exit 0]
+$ <run>/venv/bin/python top_store.py journal-projection.ttl
+{"created": 0, "unchanged": 16, "verified": 16, "triples": 142, "readbackShaclConforms": true}
+[exit 0]
+$ <run>/venv/bin/python top_store.py telemetry-projection.ttl
+{"created": 0, "unchanged": 73, "verified": 73, "triples": 845, "readbackShaclConforms": true}
+[exit 0]
+snapshot after replay (sha256 of canonical Core entities): 722f0ad1474eab1fdb03307053315e577a6d7e2751950f1d9c4b72cf9528e4bb
+counts after: JournalEvent=3 OpenRigTelemetryV2=24 OpenRigCoverage=2
+REPLAY ZERO WRITES: PASS (Core entity snapshot unchanged)
+
+=== 7. stop  [2026-12-30T23:12:07+0000]
+$ <example>/scripts/stop.sh
+stopped Studio evidence provider (verified process identity)
+stopped admission boundary (verified process identity)
+stopped Antares Core (verified process identity)
+stopped rig synthetic-two-seat
+stopped OpenRig daemon
+stop: all demo ports are free
+[exit 0]
+demo: done

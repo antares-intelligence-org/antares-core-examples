@@ -1,0 +1,41 @@
+schema: antares-examples.catalog/v1
+examples:
+  - id: openrig
+    title: OpenRig to Antares Core evidence
+    path: examples/openrig
+    version: "0.1.0-preview"
+    status: experimental
+    source: published example snapshot
+    pins:
+      openrig_cli: "0.8.4"
+      openrig_cli_status: tested
+      openrig_cli_0_8_6: unproven
+      antares_core: "0.1.0"
+      antares_core_commit: 4ef982cbc23c7b08ae8821f4c8f8c4db831044de
+      antares_core_archive_sha256: 8d7c43fa94f7a9b986a0bda6f6746ce5866aef89c61818cb5bc9f93b7a055b25
+    test_scope:
+      - static pin, digest, syntax, license, TOP term, internal-name, retired-term, dash and acceptance checks (tests/run-tests.sh)
+      - rig bundle check on a clean copy
+      - full synthetic demo with two stub seats, queue transition into Antares Core and Studio, replay with zero writes, read-only checks, start and stop
+    commands:
+      test: examples/openrig/tests/run-tests.sh
+      demo: examples/openrig/scripts/demo.sh
+  - id: caveman
+    title: Caveman context compression evidence
+    path: examples/caveman
+    version: "0.1.0-preview"
+    status: experimental
+    pins:
+      caveman_runtime: "bin-v5.1.0"
+      antares_core: "0.1.0"
+    commands:
+      demo: examples/caveman/demo.py
+planned_tracks:
+  - id: kanban-rewind
+    status: planned
+    gate: its own clean source review
+    included: false
+  - id: ohdsi-synthea
+    status: planned
+    gate: its own clean source review
+    included: false

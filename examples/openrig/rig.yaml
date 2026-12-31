@@ -1,0 +1,29 @@
+version: "0.2"
+name: synthetic-two-seat
+summary: >
+  Two harmless terminal stub seats, demo.producer and demo.consumer, for a synthetic
+  OpenRig queue demo. Neither seat runs a model or takes any action.
+
+docs:
+  - path: README.md
+
+pods:
+  - id: demo
+    label: Demo
+    members:
+      - id: producer
+        agent_ref: "builtin:terminal"
+        runtime: terminal
+        profile: none
+        cwd: "."
+      - id: consumer
+        agent_ref: "builtin:terminal"
+        runtime: terminal
+        profile: none
+        cwd: "."
+    edges:
+      - kind: collaborates_with
+        from: producer
+        to: consumer
+
+edges: []

@@ -1,0 +1,13 @@
+{
+  "native_source_pin": "35c0b3066f039a5e49f07faec2585270da15e37f",
+  "source_hashes_distinct": true,
+  "native_dedup_key_equal": true,
+  "actual_gateway_stub": true,
+  "actual_gateway_changed_sibling_visible": false,
+  "volatile_only_control_equal": true,
+  "full_semantic_digest_distinct": true,
+  "core_decision": "reject duplicate classification",
+  "core_metadata_observations": 2,
+  "linked_decision": true,
+  "no_provider_requests": true
+}

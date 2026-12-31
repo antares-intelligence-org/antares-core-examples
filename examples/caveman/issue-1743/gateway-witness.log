@@ -1,0 +1,7 @@
+=== RUN   TestRadar1743Witness
+    radar_1743_witness_test.go:39: source SHA before=391f30a459c16666cb1bc0f3fc7a3d2a8a551539109fe2ec3fb78fb1e2f38819 after=26a5dc45f7475cac721e08460af59ca5ab9d50246ba9aa73a976d7f0891926b5; native key before=3755751ec3b060f9865b082f935b510943370c29e4dd52dd25ff50a69a821852 after=3755751ec3b060f9865b082f935b510943370c29e4dd52dd25ff50a69a821852; key_equal=true
+    radar_1743_witness_test.go:58: request body bytes=4747 SHA=e9f383eea1fc5fe710fd8a0f57be25ec59df0450f2b3709da7114ce1dfc11c0b; changed sibling visible=false; identical stub=true
+    radar_1743_witness_test.go:59: CONFIRMED #1743: full source differs, native key collides and outgoing request omits changed sibling
+--- PASS: TestRadar1743Witness (0.02s)
+PASS
+ok  	github.com/JuliusBrussee/caveman/proxy/internal/gateway	0.104s

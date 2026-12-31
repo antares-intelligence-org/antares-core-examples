@@ -1,0 +1,141 @@
+
+$ rig_cli --version
+[2026-12-30T23:12:37+0000]
+0.8.4 (4df4f284)
+[exit 0]
+
+$ rig_cli bundle check .
+[2026-12-30T23:12:37+0000]
+Bundle standard: openrig.bundle-standard/v1 (advisory)
+pass: pod_aware_rig: rig.yaml passes the pod-aware validator. (rig.yaml)
+pass: readme_in_docs: README must be readable and included through docs.
+not_checked: readme_coverage: Read the README for purpose, seats, prerequisites, running, permissions, writes, stopping and cleanup; file presence cannot establish its completeness.
+pass: portable_agents: Declared agent refs/imports resolve inside this folder and their manifest structure validates; wrapper reference chains are not checked here.
+pass: referenced_files: Declared docs, startup files and agent resource paths checked for readability.
+pass: minimum_versions: Authored minimum versions are absent or correctly shaped.
+pass: configurations: Every declared preset resolves against the authored team.
+pass: credential_paths: No known sensitive filenames in the checked folder (excluding Git metadata/dependencies).
+not_checked: embedded_secrets: Filename checks cannot establish that arbitrary file contents contain no secrets. Review the files before publishing.
+[exit 0]
+
+$ rig_cli bundle check . --json
+[2026-12-30T23:12:39+0000]
+{"standardVersion":"openrig.bundle-standard/v1","checks":[{"ruleId":"pod_aware_rig","status":"pass","reason":"rig.yaml passes the pod-aware validator.","path":"rig.yaml"},{"ruleId":"readme_in_docs","status":"pass","reason":"README must be readable and included through docs."},{"ruleId":"readme_coverage","status":"not_checked","reason":"Read the README for purpose, seats, prerequisites, running, permissions, writes, stopping and cleanup; file presence cannot establish its completeness."},{"ruleId":"portable_agents","status":"pass","reason":"Declared agent refs/imports resolve inside this folder and their manifest structure validates; wrapper reference chains are not checked here."},{"ruleId":"referenced_files","status":"pass","reason":"Declared docs, startup files and agent resource paths checked for readability."},{"ruleId":"minimum_versions","status":"pass","reason":"Authored minimum versions are absent or correctly shaped."},{"ruleId":"configurations","status":"pass","reason":"Every declared preset resolves against the authored team."},{"ruleId":"credential_paths","status":"pass","reason":"No known sensitive filenames in the checked folder (excluding Git metadata/dependencies)."},{"ruleId":"embedded_secrets","status":"not_checked","reason":"Filename checks cannot establish that arbitrary file contents contain no secrets. Review the files before publishing."}]}
+[exit 0]
+
+$ rig_cli daemon start --no-kernel --port 39191 --host 127.0.0.1
+[2026-12-30T23:12:40+0000]
+Daemon started on port 39191 (pid 164090)
+Bearer checks, from this start's environment: operator not configured, terminal not configured (a check with no token lets its routes' requests through this check).
+Studio ready at http://127.0.0.1:25182
+[exit 0]
+
+$ rig_cli bundle configurations ./rig.yaml
+[2026-12-30T23:12:56+0000]
+recommended: demo.consumer=terminal,demo.producer=terminal  (recommended, as rig.yaml is written)
+[exit 0]
+
+$ rig_cli bundle create ./rig.yaml -o <run>/bundle/openrig-example.rigbundle --name openrig-example
+[2026-12-30T23:12:58+0000]
+Bundle created: <run>/bundle/openrig-example.rigbundle
+  Name: openrig-example v0.1.0
+  Hash: 287ff9e2836cd1dc6f813c0b98fd341d3618344e206dc7764d6e8858a4d31ce3
+[exit 0]
+
+$ rig_cli bundle inspect <run>/bundle/openrig-example.rigbundle
+[2026-12-30T23:12:59+0000]
+Bundle: openrig-example v0.1.0
+Configuration: demo.consumer=terminal,demo.producer=terminal
+Package SHA-256: cd8a8537368f49d2b8a829d3f1dc37cbb428865bc8c7fbd34d99a1969e017ace
+Coverage: openrig.package-digest/v1; packaged files only; excludes bundle.yaml, ignored junk and file modes; not host-resolved resources or execution.
+Assembler: OpenRig 0.8.4
+Archive SHA-256: 287ff9e2836cd1dc6f813c0b98fd341d3618344e206dc7764d6e8858a4d31ce3
+Digest valid: true
+Integrity: PASS
+What this bundle declares before installation:
+Source (bundle-stated): not recorded
+Assembler (bundle-stated): {"openrigVersion":"0.8.4"}; view generator: 0.8.4
+Bundle-stated provenance (not verified): {"created_at":"2026-12-30T23:12:59.470Z","daemon_version":"0.8.4","cli_version":"0.8.4"}
+Integrity checks: archive digest matches; packaged files match.
+Configuration: demo.consumer=terminal,demo.producer=terminal
+  demo.producer: terminal, profile none, declared working folder .
+  demo.consumer: terminal, profile none, declared working folder .
+Permission posture:
+  demo.producer: Terminal shell; no native agent permission flag (product_default); effective native settings unknown.
+  demo.consumer: Terminal shell; no native agent permission flag (product_default); effective native settings unknown.
+Access: agents can run shell commands using your account, subject to runtime and host policy.
+Told files:
+Also declared to run:
+Writes and library additions (destinations, runtime support and conflicts resolved at launch):
+  install_target/. - materialize archive, before_launch
+Outside domains found in files (not predicted traffic): example.org, github.com
+Needs (not checked):
+  demo.producer: terminal
+  demo.consumer: terminal
+  Install Node.js 18 or newer, Python 3.12 or newer, tmux and curl on a Linux x86-64 host.
+  Run scripts/setup.sh from examples/openrig to install the pinned @openrig/cli 0.8.4 and the hash-pinned Python requirements locally.
+  Provide the Antares Core v0.1.0 Linux x86-64 release archive, or let scripts/setup.sh download it and verify its SHA-256.
+Unknown before launch:
+  host and native settings: Effective permissions, login, model availability, runtime versions, host catalogs/plugins and configured paths are not checked before launch.
+  runtime behavior: Scripts and agents can compute other actions and addresses. Literal URL occurrences are not a prediction of network traffic.
+  built-in and host integration: The installed OpenRig/runtime adds culture, onboarding, session identity and host context, and can provision runtime hook/settings files. Those bytes and effects are outside this archive.
+Package digest: cd8a8537368f49d2b8a829d3f1dc37cbb428865bc8c7fbd34d99a1969e017ace (openrig.package-digest/v1). Coverage: packaged content bytes; excludes bundle.yaml, .DS_Store, Thumbs.db, .gitkeep, file modes and host-resolved resources.
+Integrity means the archive is self-consistent, not who made it.
+Provenance is stated by the bundle and not verified.
+[exit 0]
+
+$ rig_cli bundle install <run>/bundle/openrig-example.rigbundle --plan --target <run>/bundle/target
+[2026-12-30T23:13:00+0000]
+What this bundle declares before installation:
+Source (bundle-stated): not recorded
+Assembler (bundle-stated): {"openrigVersion":"0.8.4"}; view generator: 0.8.4
+Bundle-stated provenance (not verified): {"created_at":"2026-12-30T23:12:59.470Z","daemon_version":"0.8.4","cli_version":"0.8.4"}
+Integrity checks: archive digest matches; packaged files match.
+Configuration: demo.consumer=terminal,demo.producer=terminal
+  demo.producer: terminal, profile none, declared working folder .
+  demo.consumer: terminal, profile none, declared working folder .
+Permission posture:
+  demo.producer: Terminal shell; no native agent permission flag (product_default); effective native settings unknown.
+  demo.consumer: Terminal shell; no native agent permission flag (product_default); effective native settings unknown.
+Access: agents can run shell commands using your account, subject to runtime and host policy.
+Told files:
+Also declared to run:
+Writes and library additions (destinations, runtime support and conflicts resolved at launch):
+  install_target/. - materialize archive, before_launch
+Outside domains found in files (not predicted traffic): example.org, github.com
+Needs (not checked):
+  demo.producer: terminal
+  demo.consumer: terminal
+  Install Node.js 18 or newer, Python 3.12 or newer, tmux and curl on a Linux x86-64 host.
+  Run scripts/setup.sh from examples/openrig to install the pinned @openrig/cli 0.8.4 and the hash-pinned Python requirements locally.
+  Provide the Antares Core v0.1.0 Linux x86-64 release archive, or let scripts/setup.sh download it and verify its SHA-256.
+Unknown before launch:
+  host and native settings: Effective permissions, login, model availability, runtime versions, host catalogs/plugins and configured paths are not checked before launch.
+  runtime behavior: Scripts and agents can compute other actions and addresses. Literal URL occurrences are not a prediction of network traffic.
+  built-in and host integration: The installed OpenRig/runtime adds culture, onboarding, session identity and host context, and can provision runtime hook/settings files. Those bytes and effects are outside this archive.
+Package digest: cd8a8537368f49d2b8a829d3f1dc37cbb428865bc8c7fbd34d99a1969e017ace (openrig.package-digest/v1). Coverage: packaged content bytes; excludes bundle.yaml, .DS_Store, Thumbs.db, .gitkeep, file modes and host-resolved resources.
+Integrity means the archive is self-consistent, not who made it.
+Provenance is stated by the bundle and not verified.
+Status: planned
+Warning: Installed team "synthetic-two-seat" (01MB4KHNB30Q1K0DGCFGZKM1GA): stopped; source: <example>/rig.yaml; version: not recorded.
+Warning: Offered bundle "openrig-example": version 0.1.0; source: <run>/bundle/openrig-example.rigbundle.
+Warning: Use the existing team: rig ps --rig 'synthetic-two-seat' --nodes; resume it with rig up --existing 'synthetic-two-seat'.
+Warning: Retry this install to replace the stopped team. The earlier generation is archived; the result gives its rig unarchive command.
+Warning: Cancel this install and keep the existing team. --target selects a directory; it does not rename a team.
+Warning: demo.producer: permission_policy absent; launch_posture=floor
+Warning: demo.consumer: permission_policy absent; launch_posture=floor
+[exit 0]
+
+target directory after --plan:
+install --plan wrote nothing to the target
+archive sha256: 287ff9e2836cd1dc6f813c0b98fd341d3618344e206dc7764d6e8858a4d31ce3
+archive member: README.md
+archive member: bundle.yaml
+archive member: rig.yaml
+bundle source folder: examples/openrig
+source commit: not committed yet
+
+$ rig_cli daemon stop
+[2026-12-30T23:13:02+0000]
+Daemon stopped
+[exit 0]

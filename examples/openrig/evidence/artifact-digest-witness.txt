@@ -1,0 +1,4 @@
+witness: <run>/core/antares-core-v0.1.0-x86_64-unknown-linux-gnu.tar.gz [2026-12-30T23:17:46+0000]
+<run>/core/antares-core-v0.1.0-x86_64-unknown-linux-gnu.tar.gz: OK
+witness: binary sha256 7e8c5c717f010b53059a463e72dd9fe3e26e320d295d18bcf7a7b964fbaececf
+witness: PASS (Antares Core v0.1.0, commit 4ef982cbc23c7b08ae8821f4c8f8c4db831044de)

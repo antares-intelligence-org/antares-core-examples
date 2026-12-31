@@ -1,0 +1,55 @@
+tests: static [2026-12-30T23:09:35+0000]
+ok: vendored files match recorded SHA-256
+ok: runtime pins @openrig/cli 0.8.4
+ok: scripts pin OpenRig 0.8.4
+ok: Core archive digest pinned
+ok: Core commit pinned
+ok: TOP shapes digest
+ok: syntax scripts/bundle-evidence.sh
+ok: syntax scripts/common.sh
+ok: syntax scripts/demo.sh
+ok: syntax scripts/gap-proof.sh
+ok: syntax scripts/setup.sh
+ok: syntax scripts/start.sh
+ok: syntax scripts/stop.sh
+ok: syntax scripts/verify-artifact-digest.sh
+ok: syntax tests/run-tests.sh
+ok: no retired terms
+ok: no em-dashes or en-dashes in authored files
+ok: no pricing language
+ok: root LICENSE is the unmodified Apache-2.0 text
+ok: TOP license copies are identical
+ok: every top: term in the projection code is declared in the pinned TOP file
+ok: no undefined TOP terms in projection code
+skip: denylist scan not run (ANTARES_EXAMPLES_DENYLIST is unset); set it to a denylist file outside the examples tree to run the scan
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.366s
+
+OK
+ok: owned PID shutdown controls
+tests: bundle check on a clean copy
+ok: rig bundle check exit 0
+tests: full demo
+ok: demo and replay zero writes
+ok: every top: term in the generated projections is declared
+https://top.scientix.ai/v1#Activity: 3 node(s), 0 missing original timestamp fields
+https://top.scientix.ai/v1#Log: 3 node(s), 0 missing original timestamp fields
+https://top.scientix.ai/v1#Observation: 24 node(s), 0 missing original timestamp fields
+https://top.scientix.ai/v1#Log: 24 node(s), 0 missing original timestamp fields
+ok: original timestamp fields present on projected records
+ok: acceptance points (a), (b) and (c); (d) reported as a gap
+acceptance (a): PASS: telemetry_export.py reads 'rig telemetry events' and 'rig telemetry transitions'; the demo exported both streams
+acceptance (b): PASS: mirror.py records queue transitions as JournalEvent receipts (3), apart from telemetry receipts (OpenRigTelemetryV2=24); replay left the Core snapshot unchanged
+acceptance (c): PASS: the closing receipt keeps the declared closure reason (closureReason no-follow-on) apart from the observed transition state (done); no field records whether the work succeeded, so that stays unstated
+acceptance (d): GAP: not demonstrated: the demo reports fullHistory unknown (True) with coverageGaps 0, but no run removes evidence, so reporting unknown when evidence is missing is not shown
+ok: actual restart gap, unknown history and preserved cursor
+{"gapStatus": "unavailable", "historyCompleteness": "unknown", "cursorPreserved": true, "gapReceipt": "248cff55490de7042e85d626460d6075cba1cda6f75db413891668f1f22f283e"}
+retained receipts unchanged; one new coverage gap receipt
+{'ok': True, 'verifiedReceipts': 24, 'coverageReceiptCount': 3, 'coverageGaps': 1, 'fullHistory': 'unknown', 'payloads': 'not_read'}
+stopped studio (verified process identity)
+stopped admission (verified process identity)
+stopped core (verified process identity)
+Daemon stopped
+GAP PROOF: PASS; original Core unchanged, copied checkpoint retained, all demo ports free
+tests: 0 failure(s)

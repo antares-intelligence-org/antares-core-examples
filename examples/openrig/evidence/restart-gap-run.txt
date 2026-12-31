@@ -1,0 +1,8 @@
+{"gapStatus": "unavailable", "historyCompleteness": "unknown", "cursorPreserved": true, "gapReceipt": "248cff55490de7042e85d626460d6075cba1cda6f75db413891668f1f22f283e"}
+retained receipts unchanged; one new coverage gap receipt
+{'ok': True, 'verifiedReceipts': 24, 'coverageReceiptCount': 3, 'coverageGaps': 1, 'fullHistory': 'unknown', 'payloads': 'not_read'}
+stopped studio (verified process identity)
+stopped admission (verified process identity)
+stopped core (verified process identity)
+Daemon stopped
+GAP PROOF: PASS; original Core unchanged, copied checkpoint retained, all demo ports free

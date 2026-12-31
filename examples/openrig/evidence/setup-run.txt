@@ -1,0 +1,7 @@
+setup: installing @openrig/cli 0.8.4 from the committed lockfile
+setup: rig --version: 0.8.4 (4df4f284)
+setup: creating Python venv with hash-pinned requirements
+<run>/core/antares-core-v0.1.0-x86_64-unknown-linux-gnu.tar.gz: OK
+setup: antares-core binary sha256 7e8c5c717f010b53059a463e72dd9fe3e26e320d295d18bcf7a7b964fbaececf
+setup: TOP shapes sha256 7b9b894b1b94e7535f2778b9b7cb2eed3f5aebcc0f07507f81b1a670b7d120a0
+setup: done

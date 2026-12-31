@@ -1,0 +1,13 @@
+name: demo.consumer
+version: "1.0"
+description: >
+  Role description for the consumer stub seat. It claims the synthetic queue item
+  and closes it with closure reason no-follow-on. It runs no model. OpenRig 0.8.4
+  requires agent_ref "builtin:terminal" for a terminal seat, so rig.yaml references
+  builtin:terminal and this file documents the role.
+
+defaults:
+  runtime: terminal
+
+profiles:
+  none: {}

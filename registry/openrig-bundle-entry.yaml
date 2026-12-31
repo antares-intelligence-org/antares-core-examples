@@ -1,0 +1,11 @@
+# Sample registry bundle entry. Not submitted to any registry.
+# The exact tested commit is the head commit of the branch that carries
+# this folder. A commit cannot name its own id.
+schema: antares-examples.registry-bundle-entry-draft/v1
+submitted: false
+bundle_folder: examples/openrig
+commit: the head of the branch that carries this folder
+tested_with:
+  openrig_cli: "0.8.4"
+  bundle_package_sha256: 6079e77bf3a946f936d3da6fad39ffff4806247b2dae5c0473729a2500a6e20b
+  configuration_id: demo.consumer=terminal,demo.producer=terminal

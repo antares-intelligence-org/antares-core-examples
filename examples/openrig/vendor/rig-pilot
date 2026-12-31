@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+# Isolated OpenRig CLI wrapper for the synthetic evidence pilot.
+# Fail-closed environment: the child starts from an empty environment (env -i) and
+# receives only a narrow allowlist, so no inherited variable (credentials, runtime
+# config, custom tool homes, tmux state) can reach the pinned CLI. Runtime homes,
+# XDG directories, and tmux state are redirected into an isolated pilot home, and
+# the CLI is the explicitly pinned @openrig/cli binary.
+# The user name comes from /usr/bin/id by absolute path, so neither an exported Bash
+# function named id nor an id earlier on PATH can supply it.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+if [ -n "${PILOT_OPENRIG_BIN:-}" ]; then
+  RIG_BIN="${PILOT_OPENRIG_BIN}"
+else
+  RIG_BIN="${ROOT}/runtime/node_modules/.bin/rig"
+fi
+case "${RIG_BIN}" in
+  /*) ;;
+  *) echo "rig-pilot: pinned CLI path must be absolute, got ${RIG_BIN}" >&2; exit 2 ;;
+esac
+
+if [ ! -x "${RIG_BIN}" ]; then
+  echo "rig-pilot: pinned @openrig/cli binary not found or not executable at ${RIG_BIN}. Install with 'npm ci --ignore-scripts' in ${ROOT}/runtime or set PILOT_OPENRIG_BIN." >&2
+  exit 127
+fi
+
+# The pinned CLI is a Node script; resolve the Node runtime explicitly rather than
+# trusting an inherited PATH.
+NODE_BIN="${PILOT_NODE_BIN:-$(command -v node || true)}"
+case "${NODE_BIN}" in
+  /*) ;;
+  *) echo "rig-pilot: node runtime not found at an absolute path" >&2; exit 127 ;;
+esac
+NODE_DIR="$(dirname "${NODE_BIN}")"
+
+PILOT_HOME="${PILOT_RIG_HOME:-${ROOT}/.pilot-state/openrig-home}"
+mkdir -p "${PILOT_HOME}/.config" "${PILOT_HOME}/.local/share" "${PILOT_HOME}/.local/state" "${PILOT_HOME}/.cache" "${PILOT_HOME}/.tmux"
+chmod 0700 "${PILOT_HOME}" "${PILOT_HOME}/.tmux"
+
+SEAT="${PILOT_SEAT:-}"
+PORT="${PILOT_OPENRIG_PORT:-19190}"
+
+if ! PILOT_USER="$(/usr/bin/id -un)"; then
+  echo "rig-pilot: id -un failed" >&2
+  exit 2
+fi
+if [ -z "${PILOT_USER}" ]; then
+  echo "rig-pilot: id -un returned an empty user name" >&2
+  exit 2
+fi
+
+ALLOW_ENV=(
+  "PATH=${NODE_DIR}:/usr/local/bin:/usr/bin:/bin"
+  "HOME=${PILOT_HOME}"
+  "OPENRIG_HOME=${PILOT_HOME}"
+  "XDG_CONFIG_HOME=${PILOT_HOME}/.config"
+  "XDG_DATA_HOME=${PILOT_HOME}/.local/share"
+  "XDG_STATE_HOME=${PILOT_HOME}/.local/state"
+  "XDG_CACHE_HOME=${PILOT_HOME}/.cache"
+  "TMUX_TMPDIR=${PILOT_HOME}/.tmux"
+  "OPENRIG_BIND_HOST=127.0.0.1"
+  "OPENRIG_PORT=${PORT}"
+  "OPENRIG_NO_KERNEL=1"
+  "LANG=C.UTF-8"
+  "USER=${PILOT_USER}"
+  "LOGNAME=${PILOT_USER}"
+  "SHELL=/bin/bash"
+)
+if [ -n "${SEAT}" ]; then
+  ALLOW_ENV+=("OPENRIG_SESSION_NAME=${SEAT}")
+fi
+
+exec /usr/bin/env -i "${ALLOW_ENV[@]}" "${RIG_BIN}" "$@"
