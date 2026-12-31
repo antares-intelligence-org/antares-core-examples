@@ -1,6 +1,6 @@
 compatibility:
   min_cli_version: "0.8.4"
 preconditions:
-  - name: Install Node.js 18 or newer, Python 3.12 or newer, tmux and curl on a Linux x86-64 host.
+  - name: Install Node.js 22 or newer, Python 3.12 or newer, tmux and curl on a Linux x86-64 host.
   - name: Run scripts/setup.sh from examples/openrig to install the pinned @openrig/cli 0.8.4 and the hash-pinned Python requirements locally.
   - name: Provide the Antares Core v0.1.0 Linux x86-64 release archive, or let scripts/setup.sh download it and verify its SHA-256.

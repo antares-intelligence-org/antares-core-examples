@@ -11,6 +11,8 @@ The integration adapters are released as part of this example under Apache Licen
 
 ## Purpose
 
+Third-party example maintained by Scientix.AI. For questions or reproducibility problems, use this repository's issue tracker. It is not maintained by OpenRig.
+
 This example shows a synthetic OpenRig rig whose queue transitions are recorded as create-only receipts in Antares Core, projected into the TOP shape, and read back through a read-only Studio evidence interface. It uses synthetic data only.
 
 ## Pinned versions
@@ -35,22 +37,31 @@ Two terminal seats, `demo.producer` and `demo.consumer`, in pod `demo`. Both use
 
 - Linux x86-64 with Node.js 22 or newer (tested with 24.21.0), npm, Python 3.12 or newer, tmux, curl, tar and sha256sum.
 - Network access to registry.npmjs.org, PyPI and the public Antares Core v0.1.0 release, unless `ANTARES_CORE_ARCHIVE` points at a local copy of the archive.
+- Keep the checkout path short enough for the Linux tmux socket, or set `DEMO_RUN_DIR` to a short, dedicated absolute directory for the generated state.
 - Free loopback ports 29190, 21026, 21027 and 21028, or other ports set with `DEMO_RIG_PORT`, `DEMO_CORE_PORT`, `DEMO_ADMISSION_PORT` and `DEMO_STUDIO_PORT`.
 
 This local candidate pins tar 8.2.3 and ws 8.23.4 while keeping OpenRig 0.8.4; the remaining @hono/node-server advisory requires separate upstream compatibility review. Do not expose the example to untrusted clients. No secrets are needed or read. The OpenRig CLI runs through `vendor/rig-pilot`, which starts it from an empty environment with an isolated home under `.run/`.
 
 ## Running
 
+From `examples/openrig`, use the full test runner to reproduce the example and the restart-gap proof in order:
+
 ```sh
 scripts/setup.sh                 # install pins and verify digests
-scripts/start.sh                 # start daemon, rig, Antares Core, admission boundary, Studio provider
-scripts/demo.sh evidence.txt     # clean state, setup, start, demo steps, stop
-scripts/stop.sh                  # stop everything this example started
-scripts/stop.sh --clean          # also delete .run/
-scripts/gap-proof.sh              # after a stopped demo: prove restart gap on a copy
-tests/run-tests.sh               # static checks plus the full demo
-scripts/verify-artifact-digest.sh [archive]   # optional artifact-digest witness
+tests/run-tests.sh               # static checks, full demo and restart-gap proof
+scripts/stop.sh --clean          # optional cleanup, only after reviewing the evidence
 ```
+
+For a step-by-step run instead:
+
+```sh
+scripts/setup.sh
+scripts/demo.sh evidence.txt     # starts and stops the demo, but retains .run/
+scripts/gap-proof.sh             # uses a copy of the retained stopped demo state
+scripts/stop.sh --clean          # optional cleanup, only after the gap proof
+```
+
+The gap proof deliberately ends at an observed restart boundary where continuity cannot be established. It does not demonstrate recovery of missing history or continued execution after that gap. For manual exploration, `scripts/start.sh` starts the stack and `scripts/stop.sh` stops it without deleting state. `scripts/verify-artifact-digest.sh [archive]` provides an optional artifact-digest witness.
 
 The .rigbundle is the portable rig topology, not the entire evidence application. It contains README.md, bundle.yaml and rig.yaml. Clone the source folder at the reviewed commit to run the evidence scripts and use the pinned adapters. An install plan alone never executes the evidence demo.
 
