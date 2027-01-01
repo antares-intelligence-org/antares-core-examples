@@ -1,0 +1,23 @@
+{
+  "checks": [
+    "actual old and new raw query rows stored",
+    "identical replay no duplicate",
+    "conflicting raw version rejected",
+    "exact raw snapshots and null fields survive restart",
+    "link preserves prior revision",
+    "native Final term response rows identical",
+    "native codelist response rows identical",
+    "native Draft term result identical",
+    "native UID and submission filters match",
+    "native conflicting filters empty",
+    "native order and pagination identical",
+    "only two durable receipt entities"
+  ],
+  "passed": 12,
+  "prior_native_checks": 10,
+  "elapsed_seconds": 0.637,
+  "native_capture_sha256": "a2c724ec46602ee5a4990209d3d4e65599f5c5afaf47ed1dd0af0d27a3c4bf8d",
+  "broker_binary_sha256": "7e8c5c717f010b53059a463e72dd9fe3e26e320d295d18bcf7a7b964fbaececf",
+  "broker_commit": "4ef982cbc23c7b08ae8821f4c8f8c4db831044de",
+  "limitations": "This run replays a previously recorded synthetic native-query capture. It does not re-run Neo4j or the OSB query functions. Public response fields projected using pinned schema. Not actual OSB HTTP API, full database, write compatibility, or Enterprise replacement."
+}

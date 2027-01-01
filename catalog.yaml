@@ -41,6 +41,20 @@ examples:
       antares_core: "0.1.0"
     commands:
       demo: examples/opentelemetry/demo.py
+  - id: osb-metadata
+    title: OpenStudyBuilder metadata portability
+    path: examples/osb-metadata
+    version: "0.1.0-preview"
+    status: experimental
+    pins:
+      openstudybuilder_source: "2.13.0"
+      openstudybuilder_commit: 5a8a8035353feb02b870c1b615776ee113dbf557
+      antares_core: "0.1.0"
+    test_scope:
+      - recorded synthetic source query capture from Community Neo4j, separate from live replay
+      - released broker replay, filters, pagination, revision, conflict and restart
+    commands:
+      demo: examples/osb-metadata/demo.py
 planned_tracks:
   - id: kanban-rewind
     status: planned

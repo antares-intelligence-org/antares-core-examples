@@ -1,0 +1,268 @@
+{
+  "edition": [
+    {
+      "name": "Neo4j Kernel",
+      "versions": [
+        "2026.11.0"
+      ],
+      "edition": "community"
+    },
+    {
+      "name": "Cypher",
+      "versions": [
+        "5",
+        "25"
+      ],
+      "edition": ""
+    }
+  ],
+  "source_commit": "5a8a8035353feb02b870c1b615776ee113dbf557",
+  "source_hashes": {
+    "db.py": "db71e38a5ed258eb08a3a0228b31f27d729204f7d1d49b0b897ccf0164641a69",
+    "common.py": "3c74a4dbd1c808e1bac2252fdd7936d4c76cf4fc26a23a6cccb0969def09e883",
+    "utils.py": "753a53622cc38bb40420f7d1c0d1909048dcd92e5c9f3e56da411b63bea54229",
+    "models.py": "a4fd25b36f6a06d3889f845129c2304e2d29a2f2a59fa65b2019fcec93badc33"
+  },
+  "checks": [
+    "actual Community database",
+    "bundled APOC available",
+    "two actual codelists and three actual memberships",
+    "changed label and distinct version from actual query",
+    "actual query filter Draft",
+    "actual Final filter excludes draft",
+    "actual UID and submission filters agree",
+    "actual filters intersect",
+    "actual paging",
+    "actual optional nulls and historical graph retained"
+  ],
+  "old": {
+    "codelists": [
+      {
+        "attributes_status": "Final",
+        "attributes_version": "1.0",
+        "definition": null,
+        "is_extensible": false,
+        "library_name": "SyntheticOnly",
+        "name": "LIST-A",
+        "name_status": "Final",
+        "name_version": "1.0",
+        "nci_preferred_name": null,
+        "sponsor_preferred_name": "LIST-A",
+        "submission_value": "LIST-A",
+        "uid": "LIST-A"
+      },
+      {
+        "attributes_status": "Final",
+        "attributes_version": "1.0",
+        "definition": null,
+        "is_extensible": false,
+        "library_name": "SyntheticOnly",
+        "name": "LIST-B",
+        "name_status": "Final",
+        "name_version": "1.0",
+        "nci_preferred_name": null,
+        "sponsor_preferred_name": "LIST-B",
+        "submission_value": "LIST-B",
+        "uid": "LIST-B"
+      }
+    ],
+    "terms": [
+      {
+        "attributes_status": "Final",
+        "attributes_version": "1.0",
+        "codelist_uid": "LIST-A",
+        "concept_id": null,
+        "library_name": "SyntheticOnly",
+        "name_status": "Final",
+        "name_version": "1.0",
+        "nci_preferred_name": null,
+        "order": null,
+        "ordinal": null,
+        "sort_field": "LIST-A_TERM-X",
+        "sponsor_preferred_name": "Original label",
+        "submission_value": "TERM-X",
+        "term_uid": "TERM-X"
+      },
+      {
+        "attributes_status": "Final",
+        "attributes_version": "1.0",
+        "codelist_uid": "LIST-A",
+        "concept_id": null,
+        "library_name": "SyntheticOnly",
+        "name_status": "Final",
+        "name_version": "1.0",
+        "nci_preferred_name": null,
+        "order": null,
+        "ordinal": null,
+        "sort_field": "LIST-A_TERM-Y",
+        "sponsor_preferred_name": "Second label",
+        "submission_value": "TERM-Y",
+        "term_uid": "TERM-Y"
+      },
+      {
+        "attributes_status": "Final",
+        "attributes_version": "1.0",
+        "codelist_uid": "LIST-B",
+        "concept_id": null,
+        "library_name": "SyntheticOnly",
+        "name_status": "Final",
+        "name_version": "1.0",
+        "nci_preferred_name": null,
+        "order": null,
+        "ordinal": null,
+        "sort_field": "LIST-B_TERM-X",
+        "sponsor_preferred_name": "Original label",
+        "submission_value": "TERM-X",
+        "term_uid": "TERM-X"
+      }
+    ]
+  },
+  "new": {
+    "codelists": [
+      {
+        "attributes_status": "Final",
+        "attributes_version": "1.0",
+        "definition": null,
+        "is_extensible": false,
+        "library_name": "SyntheticOnly",
+        "name": "LIST-A",
+        "name_status": "Final",
+        "name_version": "1.0",
+        "nci_preferred_name": null,
+        "sponsor_preferred_name": "LIST-A",
+        "submission_value": "LIST-A",
+        "uid": "LIST-A"
+      },
+      {
+        "attributes_status": "Final",
+        "attributes_version": "1.0",
+        "definition": null,
+        "is_extensible": false,
+        "library_name": "SyntheticOnly",
+        "name": "LIST-B",
+        "name_status": "Final",
+        "name_version": "1.0",
+        "nci_preferred_name": null,
+        "sponsor_preferred_name": "LIST-B",
+        "submission_value": "LIST-B",
+        "uid": "LIST-B"
+      }
+    ],
+    "terms": [
+      {
+        "attributes_status": "Final",
+        "attributes_version": "1.0",
+        "codelist_uid": "LIST-A",
+        "concept_id": null,
+        "library_name": "SyntheticOnly",
+        "name_status": "Final",
+        "name_version": "2.0",
+        "nci_preferred_name": null,
+        "order": null,
+        "ordinal": null,
+        "sort_field": "LIST-A_TERM-X",
+        "sponsor_preferred_name": "Revised label",
+        "submission_value": "TERM-X",
+        "term_uid": "TERM-X"
+      },
+      {
+        "attributes_status": "Final",
+        "attributes_version": "1.0",
+        "codelist_uid": "LIST-A",
+        "concept_id": null,
+        "library_name": "SyntheticOnly",
+        "name_status": "Final",
+        "name_version": "1.0",
+        "nci_preferred_name": null,
+        "order": null,
+        "ordinal": null,
+        "sort_field": "LIST-A_TERM-Y",
+        "sponsor_preferred_name": "Second label",
+        "submission_value": "TERM-Y",
+        "term_uid": "TERM-Y"
+      },
+      {
+        "attributes_status": "Final",
+        "attributes_version": "1.0",
+        "codelist_uid": "LIST-B",
+        "concept_id": null,
+        "library_name": "SyntheticOnly",
+        "name_status": "Final",
+        "name_version": "2.0",
+        "nci_preferred_name": null,
+        "order": null,
+        "ordinal": null,
+        "sort_field": "LIST-B_TERM-X",
+        "sponsor_preferred_name": "Revised label",
+        "submission_value": "TERM-X",
+        "term_uid": "TERM-X"
+      },
+      {
+        "attributes_status": "Final",
+        "attributes_version": "1.0",
+        "codelist_uid": "LIST-B",
+        "concept_id": null,
+        "library_name": "SyntheticOnly",
+        "name_status": "Draft",
+        "name_version": "1.0",
+        "nci_preferred_name": null,
+        "order": null,
+        "ordinal": null,
+        "sort_field": "LIST-B_TERM-Z",
+        "sponsor_preferred_name": "Draft only",
+        "submission_value": "TERM-Z",
+        "term_uid": "TERM-Z"
+      }
+    ]
+  },
+  "final": [
+    {
+      "attributes_status": "Final",
+      "attributes_version": "1.0",
+      "codelist_uid": "LIST-A",
+      "concept_id": null,
+      "library_name": "SyntheticOnly",
+      "name_status": "Final",
+      "name_version": "2.0",
+      "nci_preferred_name": null,
+      "order": null,
+      "ordinal": null,
+      "sort_field": "LIST-A_TERM-X",
+      "sponsor_preferred_name": "Revised label",
+      "submission_value": "TERM-X",
+      "term_uid": "TERM-X"
+    },
+    {
+      "attributes_status": "Final",
+      "attributes_version": "1.0",
+      "codelist_uid": "LIST-A",
+      "concept_id": null,
+      "library_name": "SyntheticOnly",
+      "name_status": "Final",
+      "name_version": "1.0",
+      "nci_preferred_name": null,
+      "order": null,
+      "ordinal": null,
+      "sort_field": "LIST-A_TERM-Y",
+      "sponsor_preferred_name": "Second label",
+      "submission_value": "TERM-Y",
+      "term_uid": "TERM-Y"
+    },
+    {
+      "attributes_status": "Final",
+      "attributes_version": "1.0",
+      "codelist_uid": "LIST-B",
+      "concept_id": null,
+      "library_name": "SyntheticOnly",
+      "name_status": "Final",
+      "name_version": "2.0",
+      "nci_preferred_name": null,
+      "order": null,
+      "ordinal": null,
+      "sort_field": "LIST-B_TERM-X",
+      "sponsor_preferred_name": "Revised label",
+      "submission_value": "TERM-X",
+      "term_uid": "TERM-X"
+    }
+  ]
+}

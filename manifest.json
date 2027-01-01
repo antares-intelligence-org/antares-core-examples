@@ -50,6 +50,17 @@
         "Antares Core v0.1.0 (SQLite context broker)"
       ],
       "evidence": "examples/opentelemetry/evidence/result.json"
+    },
+    {
+      "id": "osb-metadata",
+      "path": "examples/osb-metadata",
+      "status": "experimental",
+      "version": "0.1.0-preview",
+      "verifiedCompatibility": [
+        "Captured OSB v2.13.0 source-query rows (synthetic graph; not live OSB API)",
+        "Antares Core v0.1.0 (SQLite context broker; live replay)"
+      ],
+      "evidence": "examples/osb-metadata/evidence/result.json"
     }
   ]
 }
