@@ -3,7 +3,7 @@ bdc3f01ad623adc11ead0982b185321ff142a51ec9f42203a4b202bf6b85ed3d  ./.gitignore
 8432c2bff6256cc89e8b51ee4ddb03ff8131b8ea2d6470e587fb207f767f3cd0  ./README.md
 3f0ff30404fdfb427641270a8649d380bab533b81fc7a227c57713ad699cdca9  ./evidence/result.json
 fbd75284addcc24e3608dfe6165c30d6af3104a45514dc721794e9b6948a4f81  ./media/walkthrough-poster.jpg
-f3e55179420e0f75dacdddfa51002b8c780bb4b5cefc5f6a5903e8d8cab74b24  ./media/walkthrough.mp4
+0a3c039d3e07debee105d34077addb6f1428987c95ae5e66c339a6540a45e97c  ./media/walkthrough.mp4
 cc1c2d6e9aca02a817b8b221c72e4477bf0bf42221972c7df522c22f49f6ea2a  ./negative-controls.mjs
 6daf0974ff48b9f8da60dee4ee8dd4ce06842cfcfd0144b8e7a7b764dbc66962  ./package-lock.json
 933180e30386f95f77feab4b65c0417824410d80eaadb7e73ff30c723b7fee70  ./package.json
