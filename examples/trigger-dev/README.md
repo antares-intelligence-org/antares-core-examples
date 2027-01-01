@@ -1,5 +1,9 @@
 # Trigger.dev SDK receipt witness x Antares Core
 
+[![55-second captioned evidence walkthrough](media/walkthrough-poster.jpg)](https://raw.githubusercontent.com/antares-intelligence-org/antares-core-examples/main/examples/trigger-dev/media/walkthrough.mp4)
+
+[Watch the 55-second walkthrough](https://raw.githubusercontent.com/antares-intelligence-org/antares-core-examples/main/examples/trigger-dev/media/walkthrough.mp4).
+
 This experimental example is a synthetic, independent reference for [Trigger.dev RFC #3329](https://github.com/triggerdotdev/trigger.dev/issues/3329). It shows why executing a callback successfully and applying a state mutation are different facts. It uses the SDK's real repeat logic, a released context broker, and local durable business state; it does not require a cloud account, credentials, models, or paid services.
 
 ## Run (Linux x86_64, Node 24.24.0 / npm 11.21.3)

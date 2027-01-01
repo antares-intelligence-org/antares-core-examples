@@ -1,5 +1,9 @@
 # Temporal progressive disclosure + Antares Core: independent synthetic reference witness
 
+[![51-second captioned evidence walkthrough](media/walkthrough-poster.jpg)](https://raw.githubusercontent.com/antares-intelligence-org/antares-core-examples/main/examples/temporal/media/walkthrough.mp4)
+
+[Watch the 51-second walkthrough](https://raw.githubusercontent.com/antares-intelligence-org/antares-core-examples/main/examples/temporal/media/walkthrough.mp4).
+
 This isolated experiment responds to [temporalio/ui #3506](https://github.com/temporalio/ui/issues/3506), which requests a less noisy business view backed by the authoritative Event History, including failures that must not be hidden. This is **not a Temporal UI patch or integration**. No changes to Temporal, its runtime model, or its history are required. The local HTML is a separate offline projection; it does not hide/change events in native history.
 
 ## Run

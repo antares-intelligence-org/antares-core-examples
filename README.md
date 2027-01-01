@@ -21,9 +21,9 @@ The machine-readable catalog is `catalog.yaml` and `manifest.json`.
 
 ## Walkthroughs
 
-[OpenRig (48 seconds)](https://antares-intelligence.org/examples/media/openrig.mp4) · [Caveman (56 seconds)](https://antares-intelligence.org/examples/media/caveman.mp4) · [OpenTelemetry (52 seconds)](https://antares-intelligence.org/examples/media/opentelemetry.mp4) · [OpenStudyBuilder (48 seconds)](https://raw.githubusercontent.com/antares-intelligence-org/antares-core-examples/main/examples/osb-metadata/media/walkthrough.mp4)
+[OpenRig (48 seconds)](https://antares-intelligence.org/examples/media/openrig.mp4) · [Caveman (56 seconds)](https://antares-intelligence.org/examples/media/caveman.mp4) · [OpenTelemetry (52 seconds)](https://antares-intelligence.org/examples/media/opentelemetry.mp4) · [OpenStudyBuilder (48 seconds)](https://raw.githubusercontent.com/antares-intelligence-org/antares-core-examples/main/examples/osb-metadata/media/walkthrough.mp4) · [Trigger.dev (55 seconds)](https://raw.githubusercontent.com/antares-intelligence-org/antares-core-examples/main/examples/trigger-dev/media/walkthrough.mp4) · [Temporal (51 seconds)](https://raw.githubusercontent.com/antares-intelligence-org/antares-core-examples/main/examples/temporal/media/walkthrough.mp4)
 
-[Watch the reference examples](https://antares-intelligence.org/examples/). The recorded walkthroughs above accompany the linked examples. Every example README includes runnable instructions; the Trigger.dev and Temporal examples generate synthetic evidence locally.
+[Watch the reference examples](https://antares-intelligence.org/examples/). The captioned walkthroughs above accompany the linked examples. Every example README includes runnable instructions and a video preview; the examples generate synthetic evidence locally.
 
 ## Layout
 
