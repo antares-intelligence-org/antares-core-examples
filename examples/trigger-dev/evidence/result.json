@@ -1,0 +1,69 @@
+{
+  "artifactPolicy": "Only aggregate synthetic result fields retained. Raw logs, run identifiers, receipt identifiers and digests, and local state excluded.",
+  "assertionsPassed": 16,
+  "dependencies": {
+    "antaresCore": "0.1.0",
+    "antaresCoreCommit": "4ef982cbc23c7b08ae8821f4c8f8c4db831044de",
+    "triggerRuntimeTestHelper": "4.9.0",
+    "triggerSdk": "4.9.0"
+  },
+  "elapsedMsExcludingSetup": 925,
+  "environment": "Linux x86_64; Node 24.24.0; npm 11.21.3",
+  "independentCleanWrapperRerun": {
+    "date": "2027-01-01",
+    "elapsedMsExcludingSetup": 1114,
+    "freshRegistryInstall": true,
+    "negativeControls": 5,
+    "publicReleaseDownloadVerified": true,
+    "runtimeAssertions": 16,
+    "status": "pass"
+  },
+  "independentEffectCount": 2,
+  "missingTerminalUnknown": true,
+  "negativeControls": [
+    {
+      "actualStore": null,
+      "cleanupVerified": true,
+      "exit": 1,
+      "expectedFailure": "UNIQUE constraint failed: effects.operation",
+      "name": "dedup-disabled"
+    },
+    {
+      "actualStore": null,
+      "cleanupVerified": true,
+      "exit": 1,
+      "expectedFailure": "Missing expected rejection",
+      "name": "conflict-compare-disabled"
+    },
+    {
+      "actualStore": null,
+      "cleanupVerified": true,
+      "exit": 1,
+      "expectedFailure": "intent-only fixture has UNKNOWN terminal outcome",
+      "name": "unexpected-terminal"
+    },
+    {
+      "actualStore": "fsync",
+      "cleanupVerified": true,
+      "exit": 1,
+      "expectedFailure": "initial health verifies the pinned release",
+      "name": "wrong-start-backend"
+    },
+    {
+      "actualStore": "fsync",
+      "cleanupVerified": true,
+      "exit": 1,
+      "expectedFailure": "restart health verifies the pinned release",
+      "name": "wrong-restart-backend"
+    }
+  ],
+  "receiptCountAfterRestart": 6,
+  "scope": "Native SDK retry helper in native mock task context only. No platform scheduler or signing implementation.",
+  "sourceSha256": {
+    "negative-controls.mjs": "cc1c2d6e9aca02a817b8b221c72e4477bf0bf42221972c7df522c22f49f6ea2a",
+    "package-lock.json": "6daf0974ff48b9f8da60dee4ee8dd4ce06842cfcfd0144b8e7a7b764dbc66962",
+    "witness.mjs": "65695ef4b623656f594b99f5a40315ceb1fa9ec31c31be2aaa0b715eae265a7c"
+  },
+  "status": "experimental",
+  "validation": "fresh isolated local run directory; checksum-pinned release archive; fresh npm ci --offline from public package cache; exact staged source; stripped environment; OS-level network isolation not asserted"
+}

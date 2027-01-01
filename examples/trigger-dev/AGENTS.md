@@ -1,0 +1,2 @@
+# Example instructions
+Use synthetic material only. This witness uses the native SDK callback retry helper in its mock task context. Do not claim platform execution, signing, complete evidence, or exactly-once behavior. Keep the pinned SDK and released Antares Core checksums; keep all processes isolated on loopback and only stop processes owned by this example. Do not add raw local receipts, identities, logs, credentials or account-bound config to this public repository.

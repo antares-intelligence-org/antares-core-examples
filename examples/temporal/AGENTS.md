@@ -1,0 +1,2 @@
+# Example instructions
+Use synthetic material only. This independent completed-history projection must not alter the native Temporal Event History or claim a native UI integration. Keep failed auxiliary activities visible; verify every event and receipt link against original runtime evidence, not against the projection itself. Keep both owned services on loopback, stop them at the end, and omit raw history, receipt identities, logs and local paths from public changes.

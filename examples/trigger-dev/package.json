@@ -1,0 +1,1 @@
+{"name":"trigger-antares-witness","private":true,"type":"module","dependencies":{"@trigger.dev/core":"4.9.0","@trigger.dev/sdk":"4.9.0"}}

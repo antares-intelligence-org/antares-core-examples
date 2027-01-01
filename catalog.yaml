@@ -55,6 +55,36 @@ examples:
       - released broker replay, filters, pagination, revision, conflict and restart
     commands:
       demo: examples/osb-metadata/demo.py
+  - id: trigger-dev
+    title: Trigger.dev SDK evidence receipts
+    path: examples/trigger-dev
+    version: "0.1.0-preview"
+    status: experimental
+    pins:
+      trigger_dev_sdk: "4.9.0"
+      trigger_dev_core: "4.9.0"
+      node: "24.24.0"
+      antares_core: "0.1.0"
+    test_scope:
+      - native SDK retry.onThrow in native mock task context; not a real Trigger deployment
+      - actual local effect, replay, missing terminal, conflict, restart and five mutation controls
+    commands:
+      demo: examples/trigger-dev/run.sh
+  - id: temporal
+    title: Temporal history progressive disclosure
+    path: examples/temporal
+    version: "0.1.0-preview"
+    status: experimental
+    pins:
+      temporal_cli: "1.4.1"
+      temporal_server: "1.28.0"
+      temporal_python_sdk: "1.13.0"
+      antares_core: "0.1.0"
+    test_scope:
+      - real local Temporal dev server and Python SDK, two completed synthetic runs
+      - progressive disclosure, exact event linkage, selected broker receipts, restart, static verification and tamper controls
+    commands:
+      demo: examples/temporal/run.sh
 planned_tracks:
   - id: kanban-rewind
     status: planned
