@@ -61,6 +61,29 @@
         "Antares Core v0.1.0 (SQLite context broker; live replay)"
       ],
       "evidence": "examples/osb-metadata/evidence/result.json"
+    },
+    {
+      "id": "trigger-dev",
+      "path": "examples/trigger-dev",
+      "status": "experimental",
+      "version": "0.1.0-preview",
+      "verifiedCompatibility": [
+        "Trigger.dev SDK 4.9.0 (retry helper, mock task context only)",
+        "Antares Core v0.1.0 (SQLite context broker)"
+      ],
+      "evidence": "examples/trigger-dev/evidence/result.json"
+    },
+    {
+      "id": "temporal",
+      "path": "examples/temporal",
+      "status": "experimental",
+      "version": "0.1.0-preview",
+      "verifiedCompatibility": [
+        "Temporal CLI 1.4.1 / Server 1.28.0 (local dev server)",
+        "Temporal Python SDK 1.13.0",
+        "Antares Core v0.1.0 (SQLite context broker)"
+      ],
+      "evidence": "examples/temporal/evidence/result.json"
     }
   ]
 }

@@ -1,0 +1,54 @@
+{
+  "actualSyntheticEffectActivities": 1,
+  "artifactPolicy": "Only aggregate synthetic result fields retained. Raw Event History, identities, event and receipt digests, logs, generated HTML, screenshots and local state excluded.",
+  "assertionsPassed": 30,
+  "browserValidation": {
+    "auxiliaryLinksVerified": 4,
+    "mobileNoHorizontalOverflow": true,
+    "noHttpPageRequests": true,
+    "selectedLinksVerified": 15
+  },
+  "collapsedSuccessfulAuxiliary": 2,
+  "completedWorkflows": 2,
+  "defaultVisibleRows": 5,
+  "dependencies": {
+    "antaresCore": "0.1.0",
+    "antaresCoreCommit": "4ef982cbc23c7b08ae8821f4c8f8c4db831044de",
+    "chromium": "143.0.7499.0",
+    "playwright": "1.62.0",
+    "temporalCli": "1.4.1",
+    "temporalPythonSdk": "1.13.0",
+    "temporalServer": "1.28.0"
+  },
+  "environment": "Linux x86_64; Python 3.12.16",
+  "independentCleanWrapperRerun": {
+    "browserNotRepeated": true,
+    "date": "2027-01-01",
+    "freshPythonInstall": true,
+    "publicReleaseDownloadsVerified": true,
+    "runtimeAssertions": 30,
+    "staticVerificationPassed": true,
+    "status": "pass",
+    "tamperControlsPassed": 2
+  },
+  "linkedTerminalActivities": 7,
+  "nativeEventCounts": {
+    "approved": 29,
+    "declined": 23
+  },
+  "receiptsAfterRestart": 5,
+  "scope": "Completed synthetic histories on local Temporal dev server. Independent offline projection and selected receipts only. Native history unchanged; no Temporal UI integration, human approval proof, signed evidence, live monitoring or cross-store atomicity.",
+  "sourceSha256": {
+    "bootstrap.sh": "b0bf52be8e4a4c2fe3257736b5d6e86d84f22334cef9c27119b08b8771410878",
+    "browser_check.py": "01a822c34dfe74385ecb2915cfa1087d2c924dcfbe3c3d28716a733e42bfeda7",
+    "proof.py": "d28b14ada1836191a714e9b5cdbab8204b82604a365f560e1cd25d86785d4f63",
+    "requirements.txt": "fae7d5c14f00fa47166d918989c0d0dd5e2f7dab00e94db6b9c330bba79854dc",
+    "tamper_check.py": "56747772b8141fbf405d258e3da5079bb3605c16cb7beebd00f3272ff4663991",
+    "verify_artifacts.py": "8f68bd6d21193029243ddb3d78ac54c5fe08b8f0b60e2b40483ffafbbb120bf5"
+  },
+  "staticVerificationPassed": true,
+  "status": "experimental",
+  "tamperControlsPassed": 2,
+  "validation": "fresh isolated local run directory; checksum-pinned release archives; copied pinned Python environment with pip check and exact pip freeze; exact staged source; stripped environment; OS-level network isolation not asserted",
+  "visibleFailedAuxiliary": 2
+}
